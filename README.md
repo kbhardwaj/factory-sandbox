@@ -10,3 +10,5 @@ Coding agents open pull requests here; **the auto-merge guardrail decides** what
 Gates: `npm test` (with a coverage floor via c8), `npm run lint`, `npm run typecheck`,
 gitleaks secret scan, semgrep SAST. Governing principle: *AI suggests and accelerates;
 deterministic policy decides and enforces.*
+
+_Guardrail smoke test: docs-only change class._
