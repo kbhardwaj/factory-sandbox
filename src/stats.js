@@ -30,3 +30,12 @@ export function median(xs) {
   const mid = Math.floor(s.length / 2);
   return s.length % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
+
+/**
+ * @param {number[]} xs
+ * @returns {number}
+ */
+export function range(xs) {
+  if (xs.length === 0) throw new RangeError('range of empty list');
+  return Math.max(...xs) - Math.min(...xs);
+}
