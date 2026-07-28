@@ -16,7 +16,7 @@ export function sum(xs) {
  * @returns {number}
  */
 export function mean(xs) {
-  if (xs.length === 0) throw new RangeError('mean of empty list');
+  if (xs.length === 0) throw new RangeError('mean of an empty list');
   return sum(xs) / xs.length;
 }
 
