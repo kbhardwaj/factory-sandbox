@@ -1,0 +1,19 @@
+# Change-class detection. A PR gets an auto:* label ONLY when EVERY changed file
+# matches the class (all-globs-to-all-files) — a PR mixing docs with source code
+# gets no label and therefore never auto-merges.
+# Never-automate classes (auth/payments/migrations/public API/infra/.github) simply
+# have no label here: no label, no auto-merge — and branch protection still gates all.
+auto:docs:
+  - all:
+      - changed-files:
+          - all-globs-to-all-files:
+              - '**/*.md'
+              - '**/*.mdx'
+              - '**/*.txt'
+              - '**/*.rst'
+auto:deps:
+  - all:
+      - changed-files:
+          - all-globs-to-all-files:
+              - 'package.json'
+              - 'package-lock.json'

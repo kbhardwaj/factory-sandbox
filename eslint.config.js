@@ -1,0 +1,6 @@
+import js from '@eslint/js';
+
+export default [
+  { ignores: ['node_modules/**', 'coverage/**'] },
+  js.configs.recommended,
+];
