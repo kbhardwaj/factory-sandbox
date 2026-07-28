@@ -22,7 +22,11 @@ jobs:
           sync-labels: true
       - name: enable auto-merge for auto:* change classes
         if: contains(steps.labeler.outputs.all-labels, 'auto:')
-        run: gh pr merge --auto --squash "$PR_URL"
+        # --auto is rejected when the PR is already green ("clean status", surfaced
+        # as a misleading "auto merge is not allowed" error) — e.g. when a class
+        # label arrives after checks finished. Fall back to a direct merge, which
+        # branch protection still fully gates.
+        run: gh pr merge --auto --squash "$PR_URL" || gh pr merge --squash "$PR_URL"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
