@@ -1,14 +1,28 @@
-# Tags PRs by change class per .github/labeler.yml.
+# Tags PRs by change class per .github/labeler.yml, then enables GitHub native
+# auto-merge when an auto:* class applies. Both happen in ONE workflow because
+# label events raised by GITHUB_TOKEN never trigger other workflows (recursion
+# guard) — a separate on:[labeled] workflow would simply never run.
+# The merge itself still only happens when ALL required guardrail checks are
+# green and the branch is up to date — branch protection enforces that.
+# NOTE: pull_request_target runs with secrets; this workflow must NEVER check
+# out or execute PR code.
 name: label
 on:
   pull_request_target:
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 jobs:
   label:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        id: labeler
         with:
           sync-labels: true
+      - name: enable auto-merge for auto:* change classes
+        if: contains(steps.labeler.outputs.all-labels, 'auto:')
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
