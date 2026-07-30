@@ -30,3 +30,14 @@ export function median(xs) {
   const mid = Math.floor(s.length / 2);
   return s.length % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
+
+/**
+ * @param {number[]} xs
+ * @returns {number}
+ */
+export function stdev(xs) {
+  if (xs.length < 2) throw new RangeError('stdev requires at least 2 elements');
+  const m = mean(xs);
+  const ss = xs.reduce((acc, x) => acc + (x - m) ** 2, 0);
+  return Math.sqrt(ss / (xs.length - 1));
+}
